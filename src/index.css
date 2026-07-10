@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   font-family:
-    "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    "Inter", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   font-synthesis: none;
@@ -24,8 +24,8 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(circle at top, rgba(239, 210, 174, 0.85), transparent 38%),
-    linear-gradient(180deg, #fffaf3 0%, #f2eadf 100%);
+    radial-gradient(circle at top, rgba(239, 210, 174, 0.4), transparent 45%),
+    linear-gradient(180deg, #fffaf3 0%, #f7f2ea 100%);
   color: #1c1917;
 }
 
@@ -39,3 +39,43 @@ select {
 #root {
   min-height: 100vh;
 }
+
+/* Custom scrollbar utility */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* Custom fade in and slide in animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+

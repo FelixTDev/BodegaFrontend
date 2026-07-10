@@ -1,0 +1,61 @@
+name: Frontend CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  frontend-and-e2e:
+    runs-on: ubuntu-latest
+    env:
+      BACKEND_E2E_DIR: ${{ github.workspace }}/../BodegaBackend
+      BACKEND_PYTHON_CMD: python3
+    steps:
+      - name: Checkout frontend
+        uses: actions/checkout@v4
+
+      - name: Checkout backend
+        uses: actions/checkout@v4
+        with:
+          repository: FelixTDev/BodegaBackend
+          path: ../BodegaBackend
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Install backend dependencies
+        working-directory: ../BodegaBackend
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Lint frontend
+        run: npm run lint
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Run frontend unit tests
+        run: npm test
+
+      - name: Run backend tests
+        working-directory: ../BodegaBackend
+        run: python3 -m pytest app/tests -q
+
+      - name: Run E2E suite
+        run: npm run test:e2e
