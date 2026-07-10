@@ -11,7 +11,7 @@ jobs:
   frontend-and-e2e:
     runs-on: ubuntu-latest
     env:
-      BACKEND_E2E_DIR: ${{ github.workspace }}/../BodegaBackend
+      BACKEND_E2E_DIR: ${{ github.workspace }}/BodegaBackend
       BACKEND_PYTHON_CMD: python3
     steps:
       - name: Checkout frontend
@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: FelixTDev/BodegaBackend
-          path: ../BodegaBackend
+          path: BodegaBackend
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -38,7 +38,7 @@ jobs:
         run: npm ci
 
       - name: Install backend dependencies
-        working-directory: ../BodegaBackend
+        working-directory: BodegaBackend
         run: python3 -m pip install -r requirements.txt
 
       - name: Install Playwright Chromium
@@ -54,7 +54,7 @@ jobs:
         run: npm test
 
       - name: Run backend tests
-        working-directory: ../BodegaBackend
+        working-directory: BodegaBackend
         run: python3 -m pytest app/tests -q
 
       - name: Run E2E suite
