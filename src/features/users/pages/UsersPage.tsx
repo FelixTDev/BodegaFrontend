@@ -208,7 +208,7 @@ export function UsersPage() {
 
       <PageHeader
         title="Gestión de Usuarios"
-        description="Administra los accesos del personal al ERP, asigna roles de administración y bloquea cuentas inhabilitadas."
+        description="Administra los accesos del personal, asigna roles de administración y bloquea cuentas inhabilitadas."
         actions={
           <button
             onClick={() => setCreateOpen(true)}
@@ -303,7 +303,7 @@ export function UsersPage() {
               {...regCreate("role", { required: "El rol es requerido" })}
             >
               <option value="user">Usuario Regular (Cajero)</option>
-              <option value="admin">Administrador del ERP</option>
+              <option value="admin">Administrador General</option>
             </select>
           </div>
 
@@ -364,7 +364,7 @@ export function UsersPage() {
               {...regEdit("role", { required: "El rol es requerido" })}
             >
               <option value="user">Usuario Regular (Cajero)</option>
-              <option value="admin">Administrador del ERP</option>
+              <option value="admin">Administrador General</option>
             </select>
           </div>
 

@@ -88,7 +88,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const login = async (email: string, password: string) => {
-    setLoading(true);
     try {
       await authService.login(email, password);
       // Wait for a second and load profile
@@ -102,13 +101,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         description: err.message || "Verifica tus credenciales.",
       });
       throw err;
-    } finally {
-      setLoading(false);
     }
   };
 
   const register = async (email: string, fullName: string, password: string) => {
-    setLoading(true);
     try {
       await authService.register(email, fullName, password);
       const profile = await authService.getMe();
@@ -121,8 +117,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         description: err.message || "No se pudo registrar el usuario.",
       });
       throw err;
-    } finally {
-      setLoading(false);
     }
   };
 

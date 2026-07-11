@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { categoryService } from "@/services/categories/categoryService";
 import type { Category, CategoriaCreate } from "@/shared/types/api";
 import { toast } from "sonner";
@@ -9,6 +10,7 @@ import { DataTable } from "@/shared/components/DataTable";
 import type { Column } from "@/shared/components/DataTable";
 
 export function CategoriesPage() {
+  const { user } = useAuth();
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -80,56 +82,58 @@ export function CategoriesPage() {
         description="Organiza tus productos en categorías para estructurar el catálogo y optimizar los informes de ventas."
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className={user?.role === "admin" ? "grid gap-6 lg:grid-cols-3" : "grid gap-6 grid-cols-1"}>
         {/* CREATE CATEGORY FORM CARD */}
-        <div className="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm self-start">
-          <h3 className="font-bold text-stone-900 tracking-tight flex items-center gap-2 border-b border-stone-100 pb-3 mb-4">
-            <Plus className="h-4.5 w-4.5 text-stone-500" />
-            <span>Crear Nueva Categoría</span>
-          </h3>
+        {user?.role === "admin" && (
+          <div className="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm self-start">
+            <h3 className="font-bold text-stone-900 tracking-tight flex items-center gap-2 border-b border-stone-100 pb-3 mb-4">
+              <Plus className="h-4.5 w-4.5 text-stone-500" />
+              <span>Crear Nueva Categoría</span>
+            </h3>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-stone-700 uppercase" htmlFor="cat-name">
-                Nombre de Categoría
-              </label>
-              <input
-                id="cat-name"
-                type="text"
-                className="h-10.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 outline-none transition focus:border-stone-400 focus:ring-2 focus:ring-stone-100 placeholder:text-stone-400"
-                placeholder="Ej. Bebidas, Abarrotes..."
-                {...register("name", { required: "El nombre es requerido" })}
-              />
-              {errors.name && (
-                <p className="text-xs text-rose-600 font-semibold">{errors.name.message}</p>
-              )}
-            </div>
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-stone-700 uppercase" htmlFor="cat-name">
+                  Nombre de Categoría
+                </label>
+                <input
+                  id="cat-name"
+                  type="text"
+                  className="h-10.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 text-sm text-stone-900 outline-none transition focus:border-stone-400 focus:ring-2 focus:ring-stone-100 placeholder:text-stone-400"
+                  placeholder="Ej. Bebidas, Abarrotes..."
+                  {...register("name", { required: "El nombre es requerido" })}
+                />
+                {errors.name && (
+                  <p className="text-xs text-rose-600 font-semibold">{errors.name.message}</p>
+                )}
+              </div>
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-stone-700 uppercase" htmlFor="cat-description">
-                Descripción (Opcional)
-              </label>
-              <textarea
-                id="cat-description"
-                rows={3}
-                className="w-full rounded-xl border border-stone-300 bg-white p-3.5 text-sm text-stone-900 outline-none transition focus:border-stone-400 focus:ring-2 focus:ring-stone-100 placeholder:text-stone-400 resize-none"
-                placeholder="Detalle o notas de la categoría..."
-                {...register("description")}
-              />
-            </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-stone-700 uppercase" htmlFor="cat-description">
+                  Descripción (Opcional)
+                </label>
+                <textarea
+                  id="cat-description"
+                  rows={3}
+                  className="w-full rounded-xl border border-stone-300 bg-white p-3.5 text-sm text-stone-900 outline-none transition focus:border-stone-400 focus:ring-2 focus:ring-stone-100 placeholder:text-stone-400 resize-none"
+                  placeholder="Detalle o notas de la categoría..."
+                  {...register("description")}
+                />
+              </div>
 
-            <button
-              disabled={isSubmitting}
-              type="submit"
-              className="w-full h-11 rounded-xl bg-amber-500 text-stone-955 font-bold hover:bg-amber-600 transition flex items-center justify-center gap-2 text-sm"
-            >
-              <span>{isSubmitting ? "Creando..." : "Crear Categoría"}</span>
-            </button>
-          </form>
-        </div>
+              <button
+                disabled={isSubmitting}
+                type="submit"
+                className="w-full h-11 rounded-xl bg-brand-primary text-white font-bold hover:bg-brand-primary-hover shadow-md shadow-brand-primary/10 transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2 text-sm"
+              >
+                <span>{isSubmitting ? "Creando..." : "Crear Categoría"}</span>
+              </button>
+            </form>
+          </div>
+        )}
 
         {/* LIST TABLE COLUMN */}
-        <div className="lg:col-span-2 space-y-4">
+        <div className={user?.role === "admin" ? "lg:col-span-2 space-y-4" : "col-span-1 space-y-4"}>
           <div className="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm">
             <h3 className="font-bold text-stone-900 tracking-tight flex items-center gap-2 border-b border-stone-100 pb-3 mb-4">
               <FolderTree className="h-4.5 w-4.5 text-stone-500" />

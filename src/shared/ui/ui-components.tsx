@@ -47,11 +47,11 @@ interface PageHeaderProps {
 
 export const PageHeader: React.FC<PageHeaderProps> = ({ title, description, actions }) => {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-stone-200/80 pb-5 mb-6">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-brand-border pb-5 mb-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-stone-950">{title}</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-brand-primary">{title}</h1>
         {description && (
-          <p className="text-sm text-stone-500 max-w-2xl">{description}</p>
+          <p className="text-sm text-stone-500 max-w-2xl font-medium">{description}</p>
         )}
       </div>
       {actions && (
@@ -86,17 +86,17 @@ export const StatCard: React.FC<StatCardProps> = ({
 }) => {
   return (
     <div className={cn(
-      "rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm transition-all hover:shadow-md hover:border-stone-300",
+      "rounded-2xl border border-brand-border bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-md hover:border-brand-primary/20 hover:scale-[1.01]",
       className
     )}>
       <div className="flex items-center justify-between">
-        <span className="text-sm font-semibold tracking-wide text-stone-500 uppercase">{title}</span>
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-stone-50 text-stone-800 border border-stone-100">
+        <span className="text-xs font-bold tracking-wider text-stone-500 uppercase">{title}</span>
+        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary-light text-brand-primary border border-brand-primary/5">
           {icon}
         </div>
       </div>
       <div className="mt-4 flex items-baseline gap-2">
-        <span className="text-3xl font-bold tracking-tight text-stone-950">{value}</span>
+        <span className="text-3xl font-extrabold tracking-tight text-brand-primary">{value}</span>
         {trend && (
           <span className={cn(
             "text-xs font-semibold px-2 py-0.5 rounded-full inline-flex items-center",
@@ -162,13 +162,13 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <div className={cn(
-      "flex min-h-[350px] flex-col items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-stone-50/50 p-8 text-center",
+      "flex min-h-[350px] flex-col items-center justify-center rounded-2xl border border-dashed border-brand-border bg-brand-bg/30 p-8 text-center",
       className
     )}>
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-sm border border-stone-200/80 mb-4">
-        <Info className="h-6 w-6 text-stone-400" />
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-sm border border-brand-border mb-4">
+        <Info className="h-6 w-6 text-brand-primary/40" />
       </div>
-      <h3 className="text-base font-bold text-stone-900">{title}</h3>
+      <h3 className="text-base font-bold text-brand-primary">{title}</h3>
       <p className="mt-1.5 max-w-sm text-sm text-stone-500 font-medium">
         {description}
       </p>
@@ -187,7 +187,7 @@ export const LoadingState: React.FC<{ message?: string; className?: string }> = 
       "flex min-h-[300px] flex-col items-center justify-center p-8 text-center",
       className
     )}>
-      <Loader2 className="h-8 w-8 animate-spin text-amber-600 mb-3" />
+      <Loader2 className="h-8 w-8 animate-spin text-brand-primary mb-3" />
       <p className="text-sm font-semibold text-stone-600">{message}</p>
     </div>
   );
@@ -300,16 +300,16 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   }, [isOpen]);
 
   const confirmBtnStyles = {
-    default: "bg-stone-900 text-white hover:bg-stone-800",
-    warning: "bg-amber-600 text-white hover:bg-amber-700",
-    danger: "bg-rose-600 text-white hover:bg-rose-700",
+    default: "bg-brand-primary text-white hover:bg-brand-primary-hover shadow-sm shadow-brand-primary/10",
+    warning: "bg-brand-accent text-brand-primary hover:bg-brand-accent-hover font-bold shadow-sm shadow-brand-accent/20",
+    danger: "bg-rose-600 text-white hover:bg-rose-700 shadow-sm shadow-rose-600/10",
   };
 
   return (
     <dialog
       ref={dialogRef}
       onClose={onClose}
-      className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xl max-w-md w-full backdrop:bg-stone-950/40 backdrop:backdrop-blur-xs outline-none"
+      className="m-auto rounded-2xl border border-stone-200 bg-white p-6 shadow-xl max-w-md w-full backdrop:bg-stone-950/40 backdrop:backdrop-blur-xs outline-none"
     >
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
@@ -396,7 +396,7 @@ export const FormModal: React.FC<FormModalProps> = ({
       ref={dialogRef}
       onClose={onClose}
       className={cn(
-        "rounded-2xl border border-stone-200 bg-white p-6 shadow-xl w-full backdrop:bg-stone-950/40 backdrop:backdrop-blur-xs outline-none",
+        "m-auto rounded-2xl border border-stone-200 bg-white p-6 shadow-xl w-full backdrop:bg-stone-955/40 backdrop:backdrop-blur-xs outline-none",
         sizes[size]
       )}
     >
@@ -415,5 +415,28 @@ export const FormModal: React.FC<FormModalProps> = ({
         </div>
       </div>
     </dialog>
+  );
+};
+
+// --- UNAUTHORIZED PAGE ---
+export const UnauthorizedPage: React.FC = () => {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-[400px] text-center p-8 bg-white/40 rounded-2xl border border-brand-border/60">
+      <div className="h-16 w-16 rounded-2xl bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center mb-5 shadow-sm">
+        <AlertCircle className="h-8 w-8" />
+      </div>
+      <h2 className="text-xl font-serif font-bold text-brand-primary tracking-tight">Acceso No Autorizado</h2>
+      <p className="mt-2 text-sm text-stone-500 max-w-md leading-relaxed font-medium">
+        Tu rol actual no cuenta con los permisos necesarios para visualizar esta sección. Ponte en contacto con el administrador del sistema si crees que esto es un error.
+      </p>
+      <div className="mt-6">
+        <Link
+          to="/profile"
+          className="inline-flex h-10 items-center justify-center rounded-xl bg-brand-primary text-white font-bold px-6 hover:bg-brand-primary-hover shadow-md shadow-brand-primary/10 transition-all duration-200 active:scale-[0.98] text-xs"
+        >
+          Ir a Mi Perfil
+        </Link>
+      </div>
+    </div>
   );
 };

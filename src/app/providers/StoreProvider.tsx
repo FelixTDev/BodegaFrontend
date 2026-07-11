@@ -21,6 +21,7 @@ import {
   normalizeSale,
 } from "@/shared/utils/apiNormalizers";
 import { toast } from "sonner";
+import { useAuth } from "@/app/providers/AuthProvider";
 
 // ─── Legacy localStorage keys from the old mock store ────────────────────────
 // These are cleaned on mount so users don't carry over stale cached mock data.
@@ -92,18 +93,22 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
   const [activeSession, setActiveSession] = useState<CajaSession | null>(null);
   const [storeLoading, setStoreLoading] = useState(true);
 
+  const { user } = useAuth();
+
   // ── Refresh helpers ─────────────────────────────────────────────────────────
 
   const refreshBoxes = useCallback(async () => {
+    if (user?.role !== "admin") return;
     try {
       const data = await cashService.listBoxes();
       setBoxes(data);
     } catch (err: any) {
       console.error("[Store] Error al cargar cajas:", err.message);
     }
-  }, []);
+  }, [user]);
 
   const refreshSessions = useCallback(async () => {
+    if (user?.role !== "admin") return;
     try {
       const data = await cashService.listSessions();
       const normalized = normalizeArray(data, normalizeCajaSession);
@@ -113,36 +118,40 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
     } catch (err: any) {
       console.error("[Store] Error al cargar sesiones:", err.message);
     }
-  }, []);
+  }, [user]);
 
   const refreshPurchases = useCallback(async () => {
+    if (user?.role !== "admin") return;
     try {
       const data = await purchaseService.listPurchases();
       setPurchases(normalizeArray(data, normalizePurchase));
     } catch (err: any) {
       console.error("[Store] Error al cargar compras:", err.message);
     }
-  }, []);
+  }, [user]);
 
   const refreshSales = useCallback(async () => {
+    if (user?.role !== "admin") return;
     try {
       const data = await saleService.listSales();
       setSales(normalizeArray(data, normalizeSale));
     } catch (err: any) {
       console.error("[Store] Error al cargar ventas:", err.message);
     }
-  }, []);
+  }, [user]);
 
   const refreshReceivables = useCallback(async () => {
+    if (user?.role !== "admin") return;
     try {
       const data = await receivableService.listReceivables();
       setReceivables(normalizeArray(data, normalizeAccountReceivable));
     } catch (err: any) {
       console.error("[Store] Error al cargar cuentas por cobrar:", err.message);
     }
-  }, []);
+  }, [user]);
 
   const refreshPayments = useCallback(async () => {
+    if (user?.role !== "admin") return;
     try {
       const data = await receivableService.listPayments();
       // Sort payments by date descending
@@ -153,13 +162,23 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
     } catch (err: any) {
       console.error("[Store] Error al cargar pagos:", err.message);
     }
-  }, []);
+  }, [user]);
 
   // ── Initial load ─────────────────────────────────────────────────────────────
 
   useEffect(() => {
     // Clean up any mock/cached data from the previous localStorage-based store
     clearLegacyStoreKeys();
+
+    if (!user) {
+      setStoreLoading(true);
+      return;
+    }
+
+    if (user.role !== "admin") {
+      setStoreLoading(false);
+      return;
+    }
 
     async function initialLoad() {
       setStoreLoading(true);
@@ -181,6 +200,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
 
     initialLoad();
   }, [
+    user,
     refreshBoxes,
     refreshSessions,
     refreshPurchases,

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { productService } from "@/services/products/productService";
 import { categoryService } from "@/services/categories/categoryService";
 import type { Product, Category, ProductoCreate } from "@/shared/types/api";
@@ -15,6 +16,7 @@ import { DataTable } from "@/shared/components/DataTable";
 import type { Column } from "@/shared/components/DataTable";
 
 export function ProductsPage() {
+  const { user } = useAuth();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
@@ -196,6 +198,8 @@ export function ProductsPage() {
     },
   ];
 
+  const activeColumns = user?.role === "admin" ? columns : columns.filter(c => c.header !== "Acciones");
+
   return (
     <div className="space-y-6">
       <Breadcrumbs items={[{ label: "Productos" }]} />
@@ -212,19 +216,21 @@ export function ProductsPage() {
             >
               <RefreshCw className="h-4.5 w-4.5" />
             </button>
-            <button
-              onClick={() => setCreateOpen(true)}
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-amber-500 text-stone-955 font-bold px-4.5 hover:bg-amber-600 transition shadow-sm text-sm gap-2"
-            >
-              <PackagePlus className="h-4.5 w-4.5" />
-              <span>Nuevo Producto</span>
-            </button>
+            {user?.role === "admin" && (
+              <button
+                onClick={() => setCreateOpen(true)}
+                className="inline-flex h-11 items-center justify-center rounded-xl bg-brand-primary text-white font-bold px-4.5 hover:bg-brand-primary-hover shadow-md shadow-brand-primary/10 transition-all duration-200 active:scale-[0.98] text-sm gap-2"
+              >
+                <PackagePlus className="h-4.5 w-4.5" />
+                <span>Nuevo Producto</span>
+              </button>
+            )}
           </div>
         }
       />
 
       <DataTable
-        columns={columns}
+        columns={activeColumns}
         data={products}
         loading={loading}
         searchPlaceholder="Buscar por código o nombre..."

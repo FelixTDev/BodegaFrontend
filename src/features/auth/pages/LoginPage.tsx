@@ -69,43 +69,43 @@ export function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#fffaf3] flex items-center justify-center p-6 bg-[radial-gradient(circle_at_top,_rgba(239,_210,_174,_0.85),_transparent_38%)]">
-      <div className="w-full max-w-4xl overflow-hidden bg-white border border-stone-200 shadow-2xl rounded-3xl grid md:grid-cols-2 min-h-[580px]">
+    <main className="min-h-screen bg-brand-bg flex items-center justify-center p-6 bg-[radial-gradient(circle_at_top,_rgba(216,_168,_52,_0.15),_transparent_38%)] font-sans">
+      <div className="w-full max-w-4xl overflow-hidden bg-white border border-brand-border shadow-2xl rounded-3xl grid md:grid-cols-2 min-h-[580px]">
         
         {/* BRAND SIDE PANEL */}
-        <section className="bg-stone-955 px-8 py-12 text-stone-50 flex flex-col justify-between relative overflow-hidden">
+        <section className="bg-brand-sidebar px-8 py-12 text-stone-300 flex flex-col justify-between relative overflow-hidden border-r border-brand-primary/10">
           {/* Subtle glowing elements */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+          <div className="absolute top-0 right-0 w-64 h-64 bg-brand-accent/5 rounded-full blur-3xl -mr-20 -mt-20"></div>
           
           <div className="space-y-6 relative z-10">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400 text-stone-955 shadow-lg shadow-amber-400/20">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-accent text-brand-primary shadow-lg shadow-brand-accent/20">
               <Store className="h-6 w-6" />
             </div>
             <div className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-amber-400/80">
-                Camuchita ERP
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-brand-accent">
+                Bodega Camuchita
               </p>
-              <h1 className="text-4xl font-bold tracking-tight leading-tight text-white max-w-sm">
+              <h1 className="text-4xl font-serif font-extrabold tracking-tight leading-tight text-white max-w-sm">
                 Control absoluto para tu negocio.
               </h1>
-              <p className="text-sm leading-relaxed text-stone-400 max-w-md">
+              <p className="text-sm leading-relaxed text-stone-400 max-w-md font-medium">
                 Administra inventarios, registra compras, vende mediante un POS veloz, supervisa sesiones de caja y controla cuentas por cobrar en un solo lugar.
               </p>
             </div>
           </div>
 
           <div className="grid gap-3.5 text-xs text-stone-400 relative z-10 sm:grid-cols-2 mt-8 md:mt-0">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4 flex items-start gap-2.5">
-              <Shield className="h-4.5 w-4.5 text-amber-400 flex-shrink-0 mt-0.5" />
+            <div className="rounded-xl border border-white/5 bg-white/5 p-4 flex items-start gap-2.5">
+              <Shield className="h-4.5 w-4.5 text-brand-accent flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-white">Seguridad JWT</p>
+                <p className="font-bold text-white">Seguridad JWT</p>
                 <p className="mt-0.5">Tokens interceptados y renovación segura.</p>
               </div>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4 flex items-start gap-2.5">
-              <Store className="h-4.5 w-4.5 text-amber-400 flex-shrink-0 mt-0.5" />
+            <div className="rounded-xl border border-white/5 bg-white/5 p-4 flex items-start gap-2.5">
+              <Store className="h-4.5 w-4.5 text-brand-accent flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-white">POS Integrado</p>
+                <p className="font-bold text-white">POS Integrado</p>
                 <p className="mt-0.5">Ventas fiadas y al contado inmediatas.</p>
               </div>
             </div>
@@ -116,14 +116,14 @@ export function LoginPage() {
         <section className="px-8 py-12 md:px-10 flex flex-col justify-center bg-white">
           <div className="w-full max-w-md mx-auto">
             {/* TABS HEADER */}
-            <div className="grid grid-cols-2 p-1.5 bg-stone-100 rounded-2xl mb-8">
+            <div className="grid grid-cols-2 p-1.5 bg-brand-bg border border-brand-border/60 rounded-2xl mb-8">
               <button
                 data-testid="login-tab"
                 onClick={() => setActiveTab("login")}
-                className={`py-2 text-sm font-semibold rounded-xl transition ${
+                className={`py-2 text-sm font-bold rounded-xl transition-all duration-200 ${
                   activeTab === "login"
-                    ? "bg-white text-stone-955 shadow-sm"
-                    : "text-stone-500 hover:text-stone-800"
+                    ? "bg-white text-brand-primary border border-brand-border/40 shadow-xs"
+                    : "text-stone-500 hover:text-brand-primary"
                 }`}
               >
                 Ingresar
@@ -131,10 +131,10 @@ export function LoginPage() {
               <button
                 data-testid="register-tab"
                 onClick={() => setActiveTab("register")}
-                className={`py-2 text-sm font-semibold rounded-xl transition ${
+                className={`py-2 text-sm font-bold rounded-xl transition-all duration-200 ${
                   activeTab === "register"
-                    ? "bg-white text-stone-955 shadow-sm"
-                    : "text-stone-500 hover:text-stone-800"
+                    ? "bg-white text-brand-primary border border-brand-border/40 shadow-xs"
+                    : "text-stone-500 hover:text-brand-primary"
                 }`}
               >
                 Crear Cuenta
@@ -145,8 +145,8 @@ export function LoginPage() {
             {activeTab === "login" && (
               <form onSubmit={onLogin} className="space-y-5">
                 <div className="space-y-1">
-                  <h2 className="text-2xl font-bold tracking-tight text-stone-955">Iniciar Sesión</h2>
-                  <p className="text-sm text-stone-500">Ingresa tus credenciales para acceder al ERP.</p>
+                  <h2 className="text-2xl font-serif font-extrabold tracking-tight text-brand-primary">Iniciar Sesión</h2>
+                  <p className="text-sm text-stone-500 font-medium">Ingresa tus credenciales para acceder al sistema.</p>
                 </div>
 
                 <div className="space-y-4 mt-6">
@@ -161,7 +161,7 @@ export function LoginPage() {
                         id="login-email"
                         type="email"
                         autoComplete="email"
-                        className="h-11 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-stone-450 focus:ring-2 focus:ring-stone-100 placeholder:text-stone-400"
+                        className="h-11 w-full rounded-xl border border-brand-border bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary-light placeholder:text-stone-400"
                         placeholder="usuario@correo.com"
                         {...regLogin("email", { required: "El correo es requerido" })}
                       />
@@ -182,7 +182,7 @@ export function LoginPage() {
                         id="login-password"
                         type="password"
                         autoComplete="current-password"
-                        className="h-11 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-stone-450 focus:ring-2 focus:ring-stone-100 placeholder:text-stone-455"
+                        className="h-11 w-full rounded-xl border border-brand-border bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary-light placeholder:text-stone-400"
                         placeholder="••••••••"
                         {...regLogin("password", { required: "La contraseña es requerida" })}
                       />
@@ -197,7 +197,7 @@ export function LoginPage() {
                   data-testid="login-submit"
                   disabled={isLoggingIn}
                   type="submit"
-                  className="w-full h-11 rounded-xl bg-amber-500 text-stone-955 font-bold hover:bg-amber-600 transition tracking-wide text-sm mt-6"
+                  className="w-full h-11 rounded-xl bg-brand-primary text-white font-bold hover:bg-brand-primary-hover shadow-md shadow-brand-primary/10 transition-all duration-200 mt-6"
                 >
                   {isLoggingIn ? "Ingresando..." : "Ingresar al Sistema"}
                 </Button>
@@ -208,8 +208,8 @@ export function LoginPage() {
             {activeTab === "register" && (
               <form onSubmit={onSignup} className="space-y-4">
                 <div className="space-y-1">
-                  <h2 className="text-2xl font-bold tracking-tight text-stone-955">Crear Cuenta</h2>
-                  <p className="text-sm text-stone-500">Regístrate para crear tu cuenta personal de acceso al sistema.</p>
+                  <h2 className="text-2xl font-serif font-extrabold tracking-tight text-brand-primary">Crear Cuenta</h2>
+                  <p className="text-sm text-stone-500 font-medium">Regístrate para crear tu cuenta personal de acceso al sistema.</p>
                   <p className="sr-only">El registro público crea cuentas de usuario estándar.</p>
                 </div>
 
@@ -224,7 +224,7 @@ export function LoginPage() {
                         data-testid="register-name"
                         id="reg-name"
                         type="text"
-                        className="h-10.5 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-stone-450 focus:ring-2 focus:ring-stone-100 placeholder:text-stone-400"
+                        className="h-10.5 w-full rounded-xl border border-brand-border bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary-light placeholder:text-stone-400"
                         placeholder="Félix Dev"
                         {...regSignup("fullName", { 
                           required: "El nombre es requerido",
@@ -247,7 +247,7 @@ export function LoginPage() {
                         data-testid="register-email"
                         id="reg-email"
                         type="email"
-                        className="h-10.5 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-stone-450 focus:ring-2 focus:ring-stone-100 placeholder:text-stone-400"
+                        className="h-10.5 w-full rounded-xl border border-brand-border bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary-light placeholder:text-stone-400"
                         placeholder="admin@correo.com"
                         {...regSignup("email", { required: "El correo es requerido" })}
                       />
@@ -267,7 +267,7 @@ export function LoginPage() {
                         data-testid="register-password"
                         id="reg-password"
                         type="password"
-                        className="h-10.5 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-stone-450 focus:ring-2 focus:ring-stone-100 placeholder:text-stone-455"
+                        className="h-10.5 w-full rounded-xl border border-brand-border bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary-light placeholder:text-stone-400"
                         placeholder="Mínimo 8 caracteres"
                         {...regSignup("password", { 
                           required: "La contraseña es requerida",
@@ -290,7 +290,7 @@ export function LoginPage() {
                         data-testid="register-confirm-password"
                         id="reg-confirm"
                         type="password"
-                        className="h-10.5 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-stone-450 focus:ring-2 focus:ring-stone-100 placeholder:text-stone-455"
+                        className="h-10.5 w-full rounded-xl border border-brand-border bg-white pl-10 pr-4 text-sm text-stone-900 outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary-light placeholder:text-stone-400"
                         placeholder="Repite la contraseña"
                         {...regSignup("confirmPassword", { required: "Confirma tu contraseña" })}
                       />
@@ -305,7 +305,7 @@ export function LoginPage() {
                   data-testid="register-submit"
                   disabled={isRegistering}
                   type="submit"
-                  className="w-full h-11 rounded-xl bg-amber-500 text-stone-955 font-bold hover:bg-amber-600 transition tracking-wide text-sm mt-5"
+                  className="w-full h-11 rounded-xl bg-brand-primary text-white font-bold hover:bg-brand-primary-hover shadow-md shadow-brand-primary/10 transition-all duration-200 mt-5"
                 >
                   {isRegistering ? "Registrando..." : "Registrar Cuenta e Ingresar"}
                 </Button>

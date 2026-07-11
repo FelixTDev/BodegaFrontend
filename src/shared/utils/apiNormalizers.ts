@@ -174,6 +174,7 @@ export function normalizeInventoryMovement(movement: MovementInput): InventoryMo
   return {
     ...movement,
     quantity: toFiniteNumber(movement.quantity),
+    motive: movement.motive || (movement as any).reason || "—",
     producto: movement.producto
       ? normalizeProduct(movement.producto)
       : movement.producto,

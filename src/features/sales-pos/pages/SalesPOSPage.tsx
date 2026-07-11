@@ -201,8 +201,8 @@ export function SalesPOSPage() {
       <div className="space-y-6">
         <Breadcrumbs items={[{ label: "POS" }]} />
         <PageHeader title="Punto de Venta (POS)" />
-        <div className="flex flex-col items-center justify-center min-h-[420px] border border-dashed border-stone-300 rounded-3xl bg-amber-50/5 p-8 text-center max-w-2xl mx-auto">
-          <div className="h-14 w-14 rounded-2xl bg-amber-100/50 border border-amber-200 text-amber-600 flex items-center justify-center mb-5 animate-bounce">
+        <div className="flex flex-col items-center justify-center min-h-[420px] border border-dashed border-brand-border rounded-3xl bg-brand-accent-light/10 p-8 text-center max-w-2xl mx-auto">
+          <div className="h-14 w-14 rounded-2xl bg-brand-accent-light border border-brand-accent/25 text-brand-accent-hover flex items-center justify-center mb-5 animate-bounce">
             <ShieldAlert className="h-7 w-7" />
           </div>
           <h3 className="text-xl font-bold text-stone-900">Operación de Ventas Suspendida</h3>
@@ -212,7 +212,7 @@ export function SalesPOSPage() {
           <div className="mt-6 flex gap-3">
             <Link
               to="/caja"
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-amber-500 text-stone-955 font-bold px-6 hover:bg-amber-600 transition shadow-sm text-sm"
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-brand-primary text-white font-bold px-6 hover:bg-brand-primary-hover shadow-md shadow-brand-primary/10 transition-all duration-200 active:scale-[0.98] text-sm"
             >
               Ir a Caja a Aperturar Turno
             </Link>
@@ -270,17 +270,17 @@ export function SalesPOSPage() {
                     data-testid={`product-card-${p.code}`}
                     onClick={() => handleAddToCart(p)}
                     disabled={isOut}
-                    className={`p-4 rounded-xl border text-left flex flex-col justify-between h-28 hover:shadow-md hover:border-stone-400/80 transition group outline-none bg-white ${
+                    className={`p-4 rounded-xl border text-left flex flex-col justify-between h-28 hover:shadow-md hover:border-brand-primary/40 transition group outline-none bg-white ${
                       isOut 
                         ? "opacity-50 border-stone-200 bg-stone-50 cursor-not-allowed" 
                         : isLow 
-                        ? "border-amber-100 bg-amber-50/10" 
-                        : "border-stone-200/80 bg-stone-50/10"
+                        ? "border-brand-accent/25 bg-brand-accent-light" 
+                        : "border-brand-border bg-brand-bg/40"
                     }`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-1.5">
-                        <span className="font-extrabold text-sm text-stone-900 group-hover:text-amber-700 transition truncate">
+                        <span className="font-extrabold text-sm text-stone-900 group-hover:text-brand-primary transition truncate">
                           {p.name}
                         </span>
                         <span className="font-mono text-[9px] text-stone-400 font-bold bg-stone-100 px-1 py-0.5 rounded flex-shrink-0">
@@ -296,10 +296,10 @@ export function SalesPOSPage() {
                       </span>
                       <span className={`text-xs font-semibold ${
                         isOut 
-                          ? "text-rose-600 font-bold" 
-                          : isLow 
-                          ? "text-amber-600 font-bold" 
-                          : "text-stone-500"
+                              ? "text-rose-600 font-bold" 
+                              : isLow 
+                              ? "text-brand-accent-hover font-bold" 
+                              : "text-stone-500"
                       }`}>
                         {isOut ? "Agotado" : `${p.stock_current} ${p.unit_measure}`}
                       </span>
@@ -316,10 +316,10 @@ export function SalesPOSPage() {
         </section>
 
         {/* TICKET DETAILS / CHECKOUT (Right) */}
-        <section className="lg:col-span-5 bg-stone-955 border border-stone-850 rounded-2xl p-5 text-stone-100 flex flex-col justify-between min-h-[580px] shadow-lg">
+        <section className="lg:col-span-5 bg-brand-sidebar border border-brand-primary/10 rounded-2xl p-5 text-stone-100 flex flex-col justify-between min-h-[580px] shadow-lg">
           <div>
-            <h2 className="font-bold text-white text-base tracking-tight mb-4 flex items-center gap-2 border-b border-stone-800 pb-2">
-              <ShoppingCart className="h-4.5 w-4.5 text-amber-400" />
+            <h2 className="font-bold text-white text-base tracking-tight mb-4 flex items-center gap-2 border-b border-brand-primary/15 pb-2">
+              <ShoppingCart className="h-4.5 w-4.5 text-brand-accent" />
               <span>Ticket de Venta</span>
             </h2>
 
@@ -382,7 +382,7 @@ export function SalesPOSPage() {
                     data-testid="pos-venta-type"
                     value={ventaType}
                   onChange={(e) => setVentaType(e.target.value as any)}
-                  className="h-10 w-full rounded-xl border border-stone-800 bg-stone-850 px-3 text-xs text-stone-100 outline-none focus:border-amber-500"
+                  className="h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-xs text-stone-100 outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 transition"
                 >
                   <option value="CONTADO">Contado (Efectivo/Digital)</option>
                   <option value="FIADO">Fiado (A Crédito)</option>
@@ -396,7 +396,7 @@ export function SalesPOSPage() {
                     data-testid="pos-payment-method"
                     value={paymentMethod}
                     onChange={(e) => setPaymentMethod(e.target.value as any)}
-                    className="h-10 w-full rounded-xl border border-stone-800 bg-stone-850 px-3 text-xs text-stone-100 outline-none focus:border-amber-500"
+                    className="h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-xs text-stone-100 outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 transition"
                   >
                     <option value="EFECTIVO">Efectivo</option>
                     <option value="YAPE">Yape</option>
@@ -412,7 +412,7 @@ export function SalesPOSPage() {
                     data-testid="pos-credit-client"
                     value={selectedClientId}
                     onChange={(e) => setSelectedClientId(e.target.value)}
-                    className="h-10 w-full rounded-xl border border-stone-800 bg-stone-850 px-3 text-xs text-stone-100 outline-none focus:border-amber-500"
+                    className="h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-xs text-stone-100 outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 transition"
                   >
                     <option value="">Seleccionar cliente...</option>
                     {clients.map((c) => (
@@ -433,7 +433,7 @@ export function SalesPOSPage() {
                   data-testid="pos-cash-client"
                   value={selectedClientId}
                   onChange={(e) => setSelectedClientId(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-stone-800 bg-stone-850 px-3 text-xs text-stone-100 outline-none focus:border-amber-500"
+                  className="h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-xs text-stone-100 outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 transition"
                 >
                   <option value="">Consumidor Final (Sin asignar)</option>
                   {clients.map((c) => (
@@ -450,7 +450,7 @@ export function SalesPOSPage() {
               <div className={`p-3 rounded-xl text-xs font-semibold leading-relaxed border flex items-start gap-2 ${
                 creditLimitExceeded 
                   ? "bg-rose-955/20 border-rose-900 text-rose-300" 
-                  : "bg-amber-955/20 border-amber-900 text-amber-300"
+                  : "bg-brand-accent-light/10 border-brand-accent/30 text-brand-accent"
               }`}>
                 <Coins className="h-4.5 w-4.5 flex-shrink-0 mt-0.5" />
                 <div>
@@ -475,9 +475,9 @@ export function SalesPOSPage() {
                 <span>Impuesto (IGV 18%):</span>
                 <span data-testid="pos-tax" className="font-semibold text-stone-200">S/ {tax.toFixed(2)}</span>
               </div>
-              <div className="flex justify-between border-t border-stone-800 pt-2.5 text-sm">
+              <div className="flex justify-between border-t border-brand-primary/10 pt-2.5 text-sm">
                 <span className="font-bold text-white">Total a Cobrar:</span>
-                <span data-testid="pos-total" className="font-extrabold text-amber-400 text-base">S/ {total.toFixed(2)}</span>
+                <span data-testid="pos-total" className="font-extrabold text-brand-accent text-base">S/ {total.toFixed(2)}</span>
               </div>
             </div>
 
@@ -494,7 +494,7 @@ export function SalesPOSPage() {
                   step="0.01"
                   value={cashReceived}
                   onChange={(e) => setCashReceived(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-stone-800 bg-stone-850 px-3 text-xs text-stone-100 outline-none focus:border-amber-500"
+                  className="h-10 w-full rounded-xl border border-white/10 bg-white/5 px-3 text-xs text-stone-100 outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 transition"
                   placeholder="0.00"
                 />
                 <div className="flex justify-between text-xs font-semibold text-stone-400">
@@ -510,8 +510,8 @@ export function SalesPOSPage() {
               disabled={cart.length === 0 || creditLimitExceeded || isCheckingOut}
               className={`w-full h-11 rounded-xl font-bold transition flex items-center justify-center gap-2 text-sm shadow-md mt-6 ${
                 creditLimitExceeded
-                  ? "bg-rose-955 text-rose-600 border border-rose-900 cursor-not-allowed"
-                  : "bg-amber-500 text-stone-955 hover:bg-amber-600"
+                  ? "bg-rose-900/20 text-rose-450 border border-rose-900/30 cursor-not-allowed"
+                  : "bg-brand-accent text-brand-primary hover:bg-brand-accent-hover shadow-brand-accent/15"
               }`}
             >
               <Check className="h-4.5 w-4.5" />

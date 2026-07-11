@@ -59,6 +59,10 @@ vi.mock("@/features/receivables/pages/ReceivablesPage", () => ({ ReceivablesPage
 vi.mock("@/features/inventory/pages/InventoryPage", () => ({ InventoryPage: () => <div>Inventory</div> }));
 vi.mock("@/features/profile/pages/ProfilePage", () => ({ ProfilePage: () => <div>Profile</div> }));
 
+vi.mock("@/shared/ui/ui-components", () => ({
+  UnauthorizedPage: () => <div>Unauthorized Page</div>,
+}));
+
 describe("AppRouter role protection", () => {
   afterEach(() => {
     cleanup();
@@ -83,7 +87,7 @@ describe("AppRouter role protection", () => {
     expect(storeProviderSpy).not.toHaveBeenCalled();
   });
 
-  it("redirects a regular user away from /usuarios", async () => {
+  it("blocks a regular user from /usuarios and redirects to profile", async () => {
     authState.user = {
       id: 1,
       email: "user@test.com",
@@ -102,6 +106,46 @@ describe("AppRouter role protection", () => {
 
     expect(screen.queryByText("Users Page")).not.toBeInTheDocument();
     expect(screen.getByText("Profile")).toBeInTheDocument();
+  });
+
+  it("allows a regular user to access / and view Dashboard Page", async () => {
+    authState.user = {
+      id: 1,
+      email: "user@test.com",
+      full_name: "User",
+      role: "user",
+      is_active: true,
+    };
+
+    const { default: AppRouter } = await import("./AppRouter");
+
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <AppRouter />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("Dashboard Page")).toBeInTheDocument();
+  });
+
+  it("allows an admin user to access / and view Dashboard Page", async () => {
+    authState.user = {
+      id: 2,
+      email: "admin@test.com",
+      full_name: "Admin",
+      role: "admin",
+      is_active: true,
+    };
+
+    const { default: AppRouter } = await import("./AppRouter");
+
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <AppRouter />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText("Dashboard Page")).toBeInTheDocument();
   });
 
   it("allows an admin user to access /usuarios", async () => {
@@ -136,7 +180,7 @@ describe("AppRouter role protection", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("Cargando ERP...")).toBeInTheDocument();
+    expect(screen.getByText("Cargando sistema...")).toBeInTheDocument();
     expect(screen.queryByText("Users Page")).not.toBeInTheDocument();
     expect(storeProviderSpy).not.toHaveBeenCalled();
   });

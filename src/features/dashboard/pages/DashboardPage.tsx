@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useStore } from "@/app/providers/StoreProvider";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { productService } from "@/services/products/productService";
 import { inventoryService } from "@/services/inventory/inventoryService";
 import type { Product, InventoryMovement } from "@/shared/types/api";
@@ -24,6 +25,7 @@ import { PageHeader, StatCard, StatusBadge } from "@/shared/ui/ui-components";
 
 export function DashboardPage() {
   const { sales, purchases, receivables, activeSession, storeLoading } = useStore();
+  const { user } = useAuth();
   const [products, setProducts] = useState<Product[]>([]);
   const [movements, setMovements] = useState<InventoryMovement[]>([]);
   const [localLoading, setLocalLoading] = useState(true);
@@ -31,9 +33,13 @@ export function DashboardPage() {
   useEffect(() => {
     async function loadDashboardData() {
       try {
+        const fetchMovements = user?.role === "admin"
+          ? inventoryService.listMovements().catch(() => [] as InventoryMovement[])
+          : Promise.resolve([] as InventoryMovement[]);
+
         const [prodList, moveList] = await Promise.all([
           productService.listProducts().catch(() => [] as Product[]),
-          inventoryService.listMovements().catch(() => [] as InventoryMovement[]),
+          fetchMovements,
         ]);
         setProducts(normalizeArray(prodList, normalizeProduct));
         setMovements(normalizeArray(moveList, normalizeInventoryMovement));
@@ -44,7 +50,7 @@ export function DashboardPage() {
       }
     }
     loadDashboardData();
-  }, []);
+  }, [user]);
 
   const loading = storeLoading || localLoading;
   const metrics = buildDashboardMetrics({
@@ -55,6 +61,58 @@ export function DashboardPage() {
     activeSession,
   });
 
+  if (user?.role !== "admin") {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title="Bodega Camuchita"
+          description={`Bienvenido de vuelta, ${user?.full_name || "Colaborador"}.`}
+        />
+
+        <div className="rounded-2xl border border-brand-border bg-white p-8 shadow-sm flex flex-col items-center justify-center text-center max-w-3xl mx-auto py-12">
+          <div className="h-16 w-16 rounded-2xl bg-brand-accent-light border border-brand-accent/25 text-brand-primary flex items-center justify-center mb-6">
+            <Activity className="h-8 w-8 text-brand-accent-hover" />
+          </div>
+          <h2 className="text-2xl font-serif font-extrabold text-brand-primary tracking-tight">Panel de Control de Colaborador</h2>
+          <p className="mt-3 text-stone-500 font-medium text-sm max-w-lg leading-relaxed">
+            Desde aquí puedes gestionar el catálogo de la bodega, revisar y registrar clientes, y controlar los proveedores de la tienda. Las operaciones de caja y finanzas están restringidas al administrador.
+          </p>
+
+          <div className="grid gap-4 sm:grid-cols-2 w-full max-w-xl mt-8">
+            <Link
+              to="/productos"
+              className="flex flex-col items-center justify-center p-5 rounded-2xl border border-brand-border hover:border-brand-primary/20 hover:bg-brand-bg/40 hover:scale-[1.01] transition-all duration-300 group"
+            >
+              <span className="font-bold text-stone-900 group-hover:text-brand-primary transition">Productos</span>
+              <span className="text-[11px] text-stone-400 font-semibold mt-1">Ver catálogo y stock actual</span>
+            </Link>
+            <Link
+              to="/categorias"
+              className="flex flex-col items-center justify-center p-5 rounded-2xl border border-brand-border hover:border-brand-primary/20 hover:bg-brand-bg/40 hover:scale-[1.01] transition-all duration-300 group"
+            >
+              <span className="font-bold text-stone-900 group-hover:text-brand-primary transition">Categorías</span>
+              <span className="text-[11px] text-stone-400 font-semibold mt-1">Organización de catálogo</span>
+            </Link>
+            <Link
+              to="/clientes"
+              className="flex flex-col items-center justify-center p-5 rounded-2xl border border-brand-border hover:border-brand-primary/20 hover:bg-brand-bg/40 hover:scale-[1.01] transition-all duration-300 group"
+            >
+              <span className="font-bold text-stone-900 group-hover:text-brand-primary transition">Clientes</span>
+              <span className="text-[11px] text-stone-400 font-semibold mt-1">Directorio de clientes registrados</span>
+            </Link>
+            <Link
+              to="/proveedores"
+              className="flex flex-col items-center justify-center p-5 rounded-2xl border border-brand-border hover:border-brand-primary/20 hover:bg-brand-bg/40 hover:scale-[1.01] transition-all duration-300 group"
+            >
+              <span className="font-bold text-stone-900 group-hover:text-brand-primary transition">Proveedores</span>
+              <span className="text-[11px] text-stone-400 font-semibold mt-1">Lista de proveedores</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -63,7 +121,7 @@ export function DashboardPage() {
         actions={
           <Link
             to="/pos"
-            className="inline-flex h-11 items-center justify-center rounded-xl bg-amber-500 text-stone-950 font-bold px-4.5 hover:bg-amber-600 transition shadow-sm text-sm gap-2"
+            className="inline-flex h-11 items-center justify-center rounded-xl bg-brand-primary text-white font-bold px-4.5 hover:bg-brand-primary-hover shadow-md shadow-brand-primary/10 transition-all duration-200 active:scale-[0.98] text-sm gap-2"
           >
             <ShoppingCart className="h-4 w-4" />
             <span>Abrir POS de Ventas</span>
@@ -98,7 +156,7 @@ export function DashboardPage() {
             positive: metrics.lowStockProducts.length === 0 
           }}
           description="Productos bajo stock mínimo"
-          className={metrics.lowStockProducts.length > 0 ? "border-amber-200 bg-amber-50/10" : ""}
+          className={metrics.lowStockProducts.length > 0 ? "border-brand-accent/20 bg-brand-accent-light" : ""}
         />
 
         <StatCard
@@ -119,7 +177,7 @@ export function DashboardPage() {
                 <Activity className="h-5 w-5 text-stone-500" />
                 <span>Movimientos Recientes de Inventario</span>
               </h3>
-              <Link to="/inventario" className="text-xs font-semibold text-amber-600 hover:text-amber-700 flex items-center gap-1">
+              <Link to="/inventario" className="text-xs font-semibold text-brand-accent hover:text-brand-accent-hover flex items-center gap-1">
                 Ver Kardex completo
                 <ArrowUpRight className="h-3 w-3" />
               </Link>
@@ -219,14 +277,14 @@ export function DashboardPage() {
 
               <Link
                 to="/caja"
-                className="flex items-center justify-center w-full h-10 rounded-xl bg-stone-900 text-white hover:bg-stone-800 text-sm font-semibold transition"
+                className="flex items-center justify-center w-full h-10 rounded-xl bg-brand-primary text-white hover:bg-brand-primary-hover text-sm font-bold shadow-md shadow-brand-primary/10 transition-all duration-200 active:scale-[0.98]"
               >
                 Cerrar Caja Operativa
               </Link>
             </div>
           ) : (
             <div className="space-y-4 py-4 text-center">
-              <div className="mx-auto w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center">
+              <div className="mx-auto w-12 h-12 rounded-xl bg-brand-accent-light border border-brand-accent/25 text-brand-accent-hover flex items-center justify-center">
                 <Wallet className="h-6 w-6" />
               </div>
               <div>
@@ -237,7 +295,7 @@ export function DashboardPage() {
               </div>
               <Link
                 to="/caja"
-                className="inline-flex h-10 items-center justify-center rounded-xl bg-amber-500 text-stone-950 font-bold px-5 hover:bg-amber-600 transition shadow-sm text-xs"
+                className="inline-flex h-10 items-center justify-center rounded-xl bg-brand-accent text-brand-primary font-bold px-5 hover:bg-brand-accent-hover shadow-md shadow-brand-accent/15 transition-all duration-200 active:scale-[0.98] text-xs"
               >
                 Aperturar Caja Ahora
               </Link>
@@ -312,13 +370,13 @@ export function DashboardPage() {
                         {r.cliente?.names || `Cliente ID #${r.cliente_id}`}
                       </td>
                       <td className="py-2.5 text-right text-stone-500">S/ {r.total_amount.toFixed(2)}</td>
-                      <td className="py-2.5 text-right font-bold text-amber-700">S/ {r.remaining_amount.toFixed(2)}</td>
+                      <td className="py-2.5 text-right font-bold text-brand-primary">S/ {r.remaining_amount.toFixed(2)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               <div className="mt-4 flex justify-end">
-                <Link to="/cuentas-cobrar" className="text-xs font-bold text-amber-600 hover:text-amber-700">
+                <Link to="/cuentas-cobrar" className="text-xs font-bold text-brand-accent hover:text-brand-accent-hover">
                   Ver cuentas y recibir abonos
                 </Link>
               </div>

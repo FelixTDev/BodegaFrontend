@@ -16,16 +16,19 @@ import { SuppliersPage } from "@/features/suppliers/pages/SuppliersPage";
 import { CashPage } from "@/features/cash/pages/CashPage";
 import { PurchasesPage } from "@/features/purchases/pages/PurchasesPage";
 import { SalesPOSPage } from "@/features/sales-pos/pages/SalesPOSPage";
+import { SalesHistoryPage } from "@/features/sales-pos/pages/SalesHistoryPage";
 import { ReceivablesPage } from "@/features/receivables/pages/ReceivablesPage";
 import { InventoryPage } from "@/features/inventory/pages/InventoryPage";
 import { ProfilePage } from "@/features/profile/pages/ProfilePage";
+
+import { toast } from "sonner";
 
 // Route protection wrapper
 const FullScreenLoader = () => (
   <div className="min-h-screen bg-stone-955 flex items-center justify-center text-stone-300">
     <div className="flex flex-col items-center gap-3">
       <span className="h-8 w-8 rounded-full border-4 border-stone-800 border-t-amber-400 animate-spin"></span>
-      <p className="text-xs uppercase tracking-widest font-bold text-stone-500">Cargando ERP...</p>
+      <p className="text-xs uppercase tracking-widest font-bold text-stone-500">Cargando sistema...</p>
     </div>
   </div>
 );
@@ -35,6 +38,16 @@ const PrivateAppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     <AppLayout>{children}</AppLayout>
   </StoreProvider>
 );
+
+const UnauthorizedRedirect = () => {
+  React.useEffect(() => {
+    toast.error("Acceso No Autorizado", {
+      description: "Tu rol de usuario no tiene permisos para acceder a esta sección.",
+    });
+  }, []);
+
+  return <Navigate to="/profile" replace />;
+};
 
 const ProtectedRoute: React.FC<{
   children: React.ReactNode;
@@ -50,7 +63,7 @@ const ProtectedRoute: React.FC<{
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/profile" replace />;
+    return <UnauthorizedRedirect />;
   }
 
   return <PrivateAppShell>{children}</PrivateAppShell>;
@@ -75,15 +88,23 @@ export default function AppRouter() {
         <Route
           path="/pos"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRoles={["admin"]}>
               <SalesPOSPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/ventas"
+          element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <SalesHistoryPage />
             </ProtectedRoute>
           }
         />
         <Route
           path="/compras"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRoles={["admin"]}>
               <PurchasesPage />
             </ProtectedRoute>
           }
@@ -91,7 +112,7 @@ export default function AppRouter() {
         <Route
           path="/caja"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRoles={["admin"]}>
               <CashPage />
             </ProtectedRoute>
           }
@@ -99,7 +120,7 @@ export default function AppRouter() {
         <Route
           path="/cuentas-cobrar"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRoles={["admin"]}>
               <ReceivablesPage />
             </ProtectedRoute>
           }
@@ -107,7 +128,7 @@ export default function AppRouter() {
         <Route
           path="/inventario"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRoles={["admin"]}>
               <InventoryPage />
             </ProtectedRoute>
           }

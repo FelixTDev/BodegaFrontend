@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { useAuth } from "@/app/providers/AuthProvider";
 import { clientService } from "@/services/clients/clientService";
 import type { Client, ClienteCreate } from "@/shared/types/api";
 import { toast } from "sonner";
@@ -9,6 +10,7 @@ import { DataTable } from "@/shared/components/DataTable";
 import type { Column } from "@/shared/components/DataTable";
 
 export function ClientsPage() {
+  const { user } = useAuth();
   const [clients, setClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(true);
   const [createOpen, setCreateOpen] = useState(false);
@@ -122,13 +124,15 @@ export function ClientsPage() {
             >
               <RefreshCw className="h-4.5 w-4.5" />
             </button>
-            <button
-              onClick={() => setCreateOpen(true)}
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-amber-500 text-stone-955 font-bold px-4.5 hover:bg-amber-600 transition shadow-sm text-sm gap-2"
-            >
-              <Plus className="h-4.5 w-4.5" />
-              <span>Nuevo Cliente</span>
-            </button>
+            {user?.role === "admin" && (
+              <button
+                onClick={() => setCreateOpen(true)}
+                className="inline-flex h-11 items-center justify-center rounded-xl bg-brand-primary text-white font-bold px-4.5 hover:bg-brand-primary-hover shadow-md shadow-brand-primary/10 transition-all duration-200 active:scale-[0.98] text-sm gap-2"
+              >
+                <Plus className="h-4.5 w-4.5" />
+                <span>Nuevo Cliente</span>
+              </button>
+            )}
           </div>
         }
       />

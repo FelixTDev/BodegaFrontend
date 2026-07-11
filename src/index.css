@@ -1,9 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Inter", "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", "Georgia", serif;
+
+  --color-brand-primary: #083328;
+  --color-brand-primary-hover: #052019;
+  --color-brand-primary-light: #e6eee3;
+  --color-brand-accent: #d8a834;
+  --color-brand-accent-hover: #c49326;
+  --color-brand-accent-light: #fdfaf2;
+  --color-brand-bg: #fdfbf7;
+  --color-brand-sidebar: #031713;
+  --color-brand-border: #e6e1d5;
+}
 
 :root {
   color-scheme: light;
-  font-family:
-    "Inter", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.5;
   font-weight: 400;
   font-synthesis: none;
@@ -24,8 +39,8 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(circle at top, rgba(239, 210, 174, 0.4), transparent 45%),
-    linear-gradient(180deg, #fffaf3 0%, #f7f2ea 100%);
+    radial-gradient(circle at top, rgba(216, 168, 52, 0.12), transparent 45%),
+    linear-gradient(180deg, #fdfbf7 0%, #f6f2e8 100%);
   color: #1c1917;
 }
 
@@ -77,5 +92,47 @@ select {
 
 .animate-slide-in {
   animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Center and animate native dialog modals globally */
+dialog {
+  margin: auto !important;
+  outline: none;
+}
+
+dialog[open] {
+  animation: modalScaleIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+dialog[open]::backdrop {
+  background-color: rgba(3, 23, 19, 0.5) !important;
+  backdrop-filter: blur(4px) !important;
+  animation: backdropFadeIn 0.22s ease-out forwards;
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fix select dropdown option text color in dark containers */
+select option {
+  color: #1c1917 !important;
+  background-color: #ffffff !important;
 }
 
