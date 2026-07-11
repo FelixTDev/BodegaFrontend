@@ -137,10 +137,16 @@ Catálogo:
 
 ## Variables de entorno
 
-Archivo `.env`:
+Archivo `.env` para desarrollo local:
 
 ```dotenv
 VITE_API_URL=http://127.0.0.1:8000
+```
+
+En Vercel configura la misma variable con la URL pública del backend Render:
+
+```dotenv
+VITE_API_URL=https://REEMPLAZAR-CON-TU-BACKEND.onrender.com
 ```
 
 ## Comandos
@@ -188,11 +194,19 @@ Recomendaciones mínimas:
 
 - usar `VITE_API_URL` apuntando al backend productivo;
 - servir frontend por HTTPS;
-- configurar rewrites a `index.html` si el host no soporta SPA routing por defecto;
+- configurar rewrites SPA a `index.html` si el host no soporta SPA routing por defecto;
 - no usar `SECRET_KEY` insegura en backend;
 - no habilitar logs de depuración sensibles en frontend ni backend;
 - validar CORS exacto y no usar comodines innecesarios;
 - revisar separación entre registro público y creación administrativa antes de abrir alta pública en internet.
+
+## Despliegue en Vercel
+
+- Framework preset: `Vite`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Variable requerida en Preview y Production: `VITE_API_URL`
+- Si abres rutas directas como `/usuarios` o `/profile`, Vercel debe reescribirlas a `index.html`.
 
 ## Estado de pruebas
 
