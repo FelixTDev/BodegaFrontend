@@ -91,7 +91,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
             <Store className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="font-serif font-extrabold text-base tracking-tight leading-tight text-white">Camuchita</h1>
+            <h1 className="font-serif font-extrabold text-base tracking-tight leading-tight text-white font-serif">La Bodega de Camuchita</h1>
             <p className="text-[9px] uppercase font-bold tracking-widest text-brand-accent">Bodega & Minimarket</p>
           </div>
         </div>
@@ -139,7 +139,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
                   <Store className="h-5 w-5" />
                 </div>
                 <div>
-                  <h1 className="font-serif font-extrabold text-base tracking-tight leading-tight text-white">Camuchita</h1>
+                  <h1 className="font-serif font-extrabold text-base tracking-tight leading-tight text-white font-serif">La Bodega de Camuchita</h1>
                   <p className="text-[9px] uppercase font-bold tracking-widest text-brand-accent">Bodega & Minimarket</p>
                 </div>
               </div>

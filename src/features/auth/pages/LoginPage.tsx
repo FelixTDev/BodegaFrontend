@@ -83,7 +83,7 @@ export function LoginPage() {
             </div>
             <div className="space-y-3">
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-brand-accent">
-                Bodega Camuchita
+                La Bodega de Camuchita
               </p>
               <h1 className="text-4xl font-serif font-extrabold tracking-tight leading-tight text-white max-w-sm">
                 Control absoluto para tu negocio.
